@@ -1,11 +1,9 @@
 .vscode/
+
 .venv/
 .mypy_cache/
 .ruff_cache/
 __pycache__/
+
 _creds/
 _out/
-log.txt
-config.cfg
-tools/validate_backup/*.json
-tools/validate_backup/check/
