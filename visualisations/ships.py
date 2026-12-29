@@ -80,7 +80,8 @@ def update(val):
     ax_contour.set_xlabel("a")
     ax_contour.set_ylabel("b")
 
-    theta_vals = np.arctan(a_vals / d)
+    # At d = 0 the squared angle tends to (pi / 2) ** 2 from either side.
+    theta_vals = np.arctan2(a_vals, abs(d))
     f_A = (
         (1 / (np.sqrt(2 * np.pi) * sigma))
         * np.exp(-(theta_vals**2) / (2 * sigma**2))

@@ -1,41 +1,17 @@
-from itertools import tee
-from math import sqrt
-from turtle import Screen, Turtle, mainloop
+from itertools import pairwise, tee
 
-# L-system set up
+from py5 import Sketch
 
 START = "f"
 RULES = {"f": "f+g", "g": "f-g"}
-# START = "Fa"
-# RULES = {"a": "aRbFR", "b": "LFaLb"}
-
 LEVEL = 10
 TARGET = 500
 
 LINE = 15
-ANGLE = 90
 CIRCLE = LINE // 6
 CURVE = LINE // 5
 
-# string = START
-# for _ in range(LEVEL):
-#     string = "".join(RULES.get(character, character) for character in string)
-
-
-CACHE = {}
-
-
-# def expand(string, depth):
-#     if (string, depth) not in CACHE:
-#         final = ""
-#         for char in string:
-#             if char in RULES and depth < LEVEL:
-#                 substring = expand(RULES[char], depth + 1)
-#                 final += substring
-#             else:
-#                 final += char
-#         CACHE[(string, depth)] = final
-#     return CACHE[(string, depth)]
+CACHE: dict[tuple[str, int], str] = {}
 
 
 def expand(string, depth=0):
@@ -54,63 +30,52 @@ def expand(string, depth=0):
         yield from CACHE[(string, depth)]
 
 
-UP = 0
-LEFT = 90
-DOWN = 180
-RIGHT = 270
+def dragon_path():
+    # Screen coordinates start upwards. A quarter turn to the right maps (x, y) to (-y, x).
+    x, y = 0, 0
+    dx, dy = 0, -1
+    points = [(x, y)]
+    steps = 0
+    marker = None
+    for character in expand(START):
+        if character in ("+", "-", "R", "L"):
+            turn = 1 if character in ("+", "R") else -1
+            next_dx, next_dy = -turn * dy, turn * dx
+            # Bevel the corner by travelling along both headings in a single line.
+            x += CURVE * (dx + next_dx)
+            y += CURVE * (dy + next_dy)
+            dx, dy = next_dx, next_dy
+        elif character in ("f", "g", "F"):
+            x += dx * (LINE - 2 * CURVE)
+            y += dy * (LINE - 2 * CURVE)
+            steps += 1
+            if steps == TARGET:
+                marker = (len(points), x + dx * CURVE, y + dy * CURVE)
+        points.append((x, y))
+    return points, marker
 
 
-string = expand(START)
-# print("".join(string))
-# print(string)
+class Dragon(Sketch):
+    def settings(self):
+        self.size(800, 600)
 
-screen = Screen()
-screen.tracer(False)
-
-# turtle initialization
-turtle = Turtle(visible=False)
-turtle.setheading(90)
-
-# apply the RULES from text to graphics
-turtle.pencolor(1, 0, 0)
-steps = 0
-for character in string:
-    if character in ["+", "R"]:
-        turtle.right(ANGLE // 2)
-        turtle.forward(CURVE * sqrt(2))
-        turtle.right(ANGLE // 2)
-    elif character in ["-", "L"]:
-        turtle.left(ANGLE // 2)
-        turtle.forward(CURVE * sqrt(2))
-        turtle.left(ANGLE // 2)
-    elif character in ["f", "g", "F"]:
-        turtle.forward(LINE - 2 * CURVE)
-        steps += 1
-
-        if steps == TARGET:
-            turtle.fillcolor(1, 0, 0)
-            turtle.penup()
-            turtle.forward(CURVE)
-            turtle.right(90)
-            turtle.forward(CIRCLE)
-            turtle.left(90)
-            turtle.pendown()
-            turtle.begin_fill()
-            turtle.circle(CIRCLE)
-            turtle.end_fill()
-            turtle.penup()
-            turtle.left(90)
-            turtle.forward(CIRCLE)
-            turtle.right(90)
-            turtle.backward(CURVE)
-            turtle.pencolor(0, 0, 0)
-            turtle.pendown()
+    def draw(self):
+        self.no_loop()
+        self.background(255)
+        points, marker = dragon_path()
+        xs, ys = zip(*points)
+        self.translate(
+            (self.width - min(xs) - max(xs)) / 2,
+            (self.height - min(ys) - max(ys)) / 2,
+        )
+        self.stroke(255, 0, 0)
+        for i, ((x, y), (end_x, end_y)) in enumerate(pairwise(points), start=1):
+            self.line(x, y, end_x, end_y)
+            if marker and i == marker[0]:
+                self.fill(255, 0, 0)
+                self.circle(marker[1], marker[2], 2 * CIRCLE)
+                self.stroke(0)
 
 
-screen.update()
-
-
-screen.tracer(True)
-turtle.hideturtle()
-
-mainloop()
+if __name__ == "__main__":
+    Dragon().run_sketch()
