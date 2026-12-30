@@ -1,6 +1,7 @@
 from pathlib import Path
-from py5 import Sketch
+
 from planet import Planet
+from py5 import Sketch
 
 try:
     from peasy import PeasyCam  # type: ignore

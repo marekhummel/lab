@@ -1,4 +1,5 @@
-from random import random, randint
+from random import randint, random
+
 from symbol import Symbol
 
 

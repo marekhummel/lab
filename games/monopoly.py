@@ -17,7 +17,7 @@ random.shuffle(chances)
 
 card: int | str
 
-for i in range(0, rolls):
+for i in range(rolls):
     index = random.randint(0, len(dice) - 1)
 
     doubles = doubles + 1 if index in [0, 7, 14, 21, 28, 35] else 0

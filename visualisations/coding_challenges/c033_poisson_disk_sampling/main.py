@@ -1,8 +1,8 @@
+from math import ceil, cos, floor, pi, sin, sqrt
 from pathlib import Path
-from math import sqrt, ceil, floor, pi, cos, sin
 from random import uniform
-from py5 import Sketch
 
+from py5 import Sketch
 
 # http://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf
 
@@ -14,8 +14,8 @@ CS = R / sqrt(2)
 class C033_PoissonDiskSampling(Sketch):
     rows: int = 0
     cols: int = 0
-    grid: list[list[float] | None] = []
-    active: list[list[float]] = []
+    grid: list[list[float] | None]
+    active: list[list[float]]
 
     def settings(self):
         self.size(600, 600)

@@ -15,7 +15,7 @@ Rule = tuple[int, int]
 class FTNum:
     """Prime-exponent registers used to encode a positive FRACTRAN number."""
 
-    _values: dict[int, int] = {}
+    _values: dict[int, int]
 
     def __init__(self, number: int) -> None:
         """Create registers containing the prime factors of number."""

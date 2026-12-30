@@ -6,7 +6,7 @@ class Cell:
         self.row = r
         self.column = c
         self.value = 0
-        self.candidates = set((1, 2, 3, 4, 5, 6, 7, 8, 9))
+        self.candidates = {1, 2, 3, 4, 5, 6, 7, 8, 9}
 
     def set_value(self, v):
         self.value = v

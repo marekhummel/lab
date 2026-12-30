@@ -15,7 +15,7 @@ def chudnovsky(prec):
         fact = Decimal(prod(range(3 * k + 1, 6 * k + 1)))
         fact_cubed = Decimal(prod(range(2, k + 1)) ** 3)
         linear = 545140134 * dk + 13591409
-        exp = Decimal(640320 ** (3 * dk + Decimal(1.5)))
+        exp = Decimal(640320 ** (3 * dk + Decimal("1.5")))
 
         val += sign * fact * linear / (fact_cubed * exp)
 

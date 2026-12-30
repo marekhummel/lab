@@ -1,6 +1,7 @@
 # https://en.wikipedia.org/wiki/En/articles/Barnsley_fern
 
 from pathlib import Path
+
 from py5 import Sketch
 
 WINDOW_HEIGHT = 800

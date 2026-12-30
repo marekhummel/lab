@@ -1,14 +1,14 @@
+from math import cos, floor, sin
 from pathlib import Path
-from math import floor, cos, sin
-from py5 import Sketch
-from particle import Particle
 
+from particle import Particle
+from py5 import Sketch
 
 SCL = 20
 
 
 class C024_PerlinNoiseFlowField(Sketch):
-    particles: list[Particle] = []
+    particles: list[Particle]
     zoff: float = 0.0
 
     def settings(self):

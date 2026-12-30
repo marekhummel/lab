@@ -10,7 +10,7 @@ class Sandpile:
         self.size = size
         self.values = values
 
-    def __add__(self, other) -> "Sandpile":
+    def __add__(self, other) -> Sandpile:
         result = [x + y for x, y in zip(self.values, other.values)]
         while any(x > 3 for x in result):
             result = self._topple(result)

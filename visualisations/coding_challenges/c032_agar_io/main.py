@@ -1,15 +1,15 @@
 from pathlib import Path
 from random import uniform
-from py5 import Sketch
-from cell import Cell
 
+from cell import Cell
+from py5 import Sketch
 
 RES = 30
 
 
 class C032_AgarIo(Sketch):
     me: Cell
-    food: list[Cell] = []
+    food: list[Cell]
 
     def settings(self):
         self.size(600, 600)

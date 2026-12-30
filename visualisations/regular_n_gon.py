@@ -1,7 +1,9 @@
 # https://www.youtube.com/watch?v=FnRhnZbDprE
 
 import math
+from itertools import pairwise
 from pathlib import Path
+
 import py5
 
 N = 6
@@ -34,7 +36,7 @@ class InitPoint:
 
 
 class RegularNGon(py5.Sketch):
-    circles: list[InitPoint] = []
+    circles: list[InitPoint]
 
     def settings(self) -> None:
         self.size(WINDOW, WINDOW)
@@ -68,7 +70,7 @@ class RegularNGon(py5.Sketch):
         self.circles = []
         for i in range(N):
             theta = math.tau * i / N
-            x = math.sin(theta) * BIG_CIRCLE_R  # noqa: F821
+            x = math.sin(theta) * BIG_CIRCLE_R
             y = math.cos(theta) * BIG_CIRCLE_R
             self.circles.append(InitPoint(x, y))
 
@@ -89,7 +91,7 @@ class RegularNGon(py5.Sketch):
         self.stroke(*col)
 
         midpoints = []
-        for pi, pj in zip(points, points[1:]):
+        for pi, pj in pairwise(points):
             dir = (pj[0] - pi[0], pj[1] - pi[1])
             midpoint = (pi[0] + dir[0] / 2, pi[1] + dir[1] / 2)
             midpoints.append(midpoint)

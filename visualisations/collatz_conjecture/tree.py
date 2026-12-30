@@ -7,7 +7,7 @@ class Tree:
     maxgen: int
     gen: int = 0
     vals: list[int]
-    actives: list[Node] = []
+    actives: list[Node]
 
     def __init__(self, lim: int, gl: int):
         self.root = Node(2)

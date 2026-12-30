@@ -1,15 +1,15 @@
 from pathlib import Path
-from py5 import Sketch
+
 from bird import Bird
 from obstacle import Obstacle
-
+from py5 import Sketch
 
 GRAVITY = 0.2
 
 
 class C031_FlappyBird(Sketch):
     b: Bird
-    obs: list[Obstacle] = []
+    obs: list[Obstacle]
     score: int = 0
 
     def settings(self):

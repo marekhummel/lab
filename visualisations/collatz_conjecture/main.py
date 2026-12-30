@@ -1,5 +1,6 @@
-from pathlib import Path
 from math import pi
+from pathlib import Path
+
 from py5 import Sketch
 from tree import Tree
 

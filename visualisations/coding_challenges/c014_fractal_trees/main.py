@@ -1,7 +1,7 @@
-from pathlib import Path
 from math import pi
-from py5 import Sketch
+from pathlib import Path
 
+from py5 import Sketch
 
 ANGLE = pi / 6
 MAX_D = 1

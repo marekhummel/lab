@@ -1,20 +1,21 @@
+from math import pow, sqrt
 from pathlib import Path
-from math import sqrt, pow
-from py5 import Sketch
-from invader import Invader
+
 from bullet import Bullet
+from invader import Invader
+from py5 import Sketch
 
 
 class C005_SpaceInvaders(Sketch):
-    _spaceship: list[float] = [0.0, 0.0]
-    _invaders: list[Invader] = []
+    _spaceship: list[float]
+    _invaders: list[Invader]
     _rows: int = 4
     _cols: int = 5
     _inv_size: float = 40.0
     _xoffset: float = 0.0
-    _bullets: list[Bullet] = []
+    _bullets: list[Bullet]
     _lastbullet: int = 0
-    _keys: list[bool] = [False, False, False]
+    _keys: list[bool]
     _tickcount: int = 0
 
     def settings(self):

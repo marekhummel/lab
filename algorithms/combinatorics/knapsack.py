@@ -23,7 +23,7 @@ def knapsack_ads(items, B):
                 if A[i - 1][t][1] < possible:
                     A[i][t] = A[i - 1][t]
                 else:
-                    lastis, lastw = A[i - 1][t - pi]
+                    lastis, _ = A[i - 1][t - pi]
                     A[i][t] = (lastis + [i], possible)
 
     lasti = len(items) - 1

@@ -1,6 +1,6 @@
 from pathlib import Path
-from py5 import Sketch
 
+from py5 import Sketch
 
 RULE = "LRRRRRLLR"
 SPEED = 100
@@ -10,7 +10,7 @@ class C089_LangtonsAnt(Sketch):
     ax: int = 0
     ay: int = 0
     ar: int = 0  # 0 1 2 3, up right down left
-    grid: list[list[int]] = []
+    grid: list[list[int]]
 
     def settings(self):
         self.size(600, 400)

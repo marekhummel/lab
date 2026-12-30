@@ -1,18 +1,18 @@
-from pathlib import Path
 from math import floor, sqrt
+from pathlib import Path
 from random import random
 from time import sleep
-from py5 import Sketch
 
+from py5 import Sketch
 
 OFFSET = 50
 
 
 class C035_TravellingSalesmanProblem(Sketch):
-    cities: list[list[float]] = []
+    cities: list[list[float]]
     total: int = 0
-    perm: list[int] = []
-    best: list[int] = []
+    perm: list[int]
+    best: list[int]
     bestdis: float = 10000000.0
 
     def settings(self):

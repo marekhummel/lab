@@ -1,17 +1,18 @@
 from math import cos, sin
+
 from py5 import Sketch
 
 
 class Circle:
     r: float
     theta: float
-    parent: "Circle | None" = None
+    parent: Circle | None = None
     d: float
     x: float = 0.0
     y: float = 0.0
     speed: float
 
-    def __init__(self, r_: float, p: "Circle | None", s: float, d_: float = 0.0):
+    def __init__(self, r_: float, p: Circle | None, s: float, d_: float = 0.0):
         self.r = r_
         self.parent = p
         self.speed = s

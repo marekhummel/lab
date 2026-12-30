@@ -1,7 +1,8 @@
-from random import random, uniform
 from math import floor
-from py5 import Sketch
+from random import random, uniform
+
 from glower import Glower
+from py5 import Sketch
 
 
 class Firework:
@@ -10,7 +11,7 @@ class Firework:
     hue: int
     exploded: bool = False
     gone: bool = False
-    dust: list[Glower] = []
+    dust: list[Glower]
 
     def __init__(self, width: int, height: int):
         self.pos = [random() * width, height, random() * 20]

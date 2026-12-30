@@ -1,6 +1,7 @@
-from pathlib import Path
-from py5 import Sketch
 import math
+from pathlib import Path
+
+from py5 import Sketch
 
 SCALE: int = 50
 

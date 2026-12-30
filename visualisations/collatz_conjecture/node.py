@@ -1,9 +1,9 @@
-from math import pi, cos, sin
+from math import cos, pi, sin
 
 
 class Node:
     value: int
-    children: list["Node"]
+    children: list[Node]
     r: float = 5.0
     df: float = 3.0
     a: float = pi / 13

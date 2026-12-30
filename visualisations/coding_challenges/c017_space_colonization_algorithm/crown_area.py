@@ -1,4 +1,4 @@
-from math import pow, fabs
+from math import fabs, pow
 
 
 class CrownArea:

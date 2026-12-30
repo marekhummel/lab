@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+
 from py5 import Sketch
 
 
@@ -14,7 +15,7 @@ class LSystem(ABC):
             c = self.current_state[i]
 
             found = False
-            for k in self.rules.keys():
+            for k in self.rules:
                 if c == k:
                     new_state += self.rules[k]
                     found = True

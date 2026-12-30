@@ -1,5 +1,6 @@
+from math import cos, fabs, pi, pow, sin
 from pathlib import Path
-from math import pow, pi, cos, sin, fabs
+
 from py5 import Sketch
 
 

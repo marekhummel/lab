@@ -1,7 +1,8 @@
-from math import pow, atan2
-from py5 import Sketch
+from math import atan2, pow
+
 from dna import DNA
 from obstacle import Obstacle
+from py5 import Sketch
 
 
 class Individual:
@@ -17,7 +18,7 @@ class Individual:
         self.vel = [0.0, 0.0]
         self.dna = d
 
-    def crossover(self, o: "Individual", height: int) -> "Individual":
+    def crossover(self, o: Individual, height: int) -> Individual:
         newdna = self.dna.crossover(o.dna)
         return Individual(newdna, height)
 

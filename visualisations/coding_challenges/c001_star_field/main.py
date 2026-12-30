@@ -1,10 +1,11 @@
 from pathlib import Path
+
 from py5 import Sketch
 from star import Star
 
 
 class C001_StarField(Sketch):
-    _stars: list[Star] = []
+    _stars: list[Star]
 
     def settings(self):
         self.size(600, 600)

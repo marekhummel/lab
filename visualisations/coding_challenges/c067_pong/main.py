@@ -1,15 +1,16 @@
 from pathlib import Path
-from py5 import Sketch
+
 from ball import Ball
 from paddle import Paddle
+from py5 import Sketch
 
 
 class C067_Pong(Sketch):
     b: Ball
     pl: Paddle
     pr: Paddle
-    scoreL: int = 0
-    scoreR: int = 0
+    score_left: int = 0
+    score_right: int = 0
 
     def settings(self):
         self.size(400, 400)
@@ -34,9 +35,9 @@ class C067_Pong(Sketch):
         self.pr.draw(self)
 
         self.text_align(self.LEFT, self.TOP)
-        self.text(str(self.scoreL), 0, 0)
+        self.text(str(self.score_left), 0, 0)
         self.text_align(self.RIGHT, self.TOP)
-        self.text(str(self.scoreR), self.width, 0)
+        self.text(str(self.score_right), self.width, 0)
 
     def update_paddles(self):
         if self.is_key_pressed:
@@ -64,9 +65,9 @@ class C067_Pong(Sketch):
 
     def score(self):
         if self.b.x + self.b.r >= self.width:
-            self.scoreL += 1
+            self.score_left += 1
         if self.b.x - self.b.r <= 0:
-            self.scoreR += 1
+            self.score_right += 1
 
         if self.b.x + self.b.r >= self.width or self.b.x - self.b.r <= 0:
             self.b = Ball(self.width >> 1, self.height >> 1)

@@ -1,16 +1,16 @@
-from pathlib import Path
 from math import pi
-from py5 import Sketch
-from circle import Circle, TRACE
+from pathlib import Path
 
+from circle import TRACE, Circle
+from py5 import Sketch
 
 BACKGROUND = (54,)
 FREQ = 50
 
 
 class Cycloid(Sketch):
-    circles: list[Circle] = []
-    tracepts: list[tuple[float, float]] = []
+    circles: list[Circle]
+    tracepts: list[tuple[float, float]]
 
     def settings(self):
         self.size(600, 600)

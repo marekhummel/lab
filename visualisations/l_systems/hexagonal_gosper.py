@@ -1,4 +1,5 @@
-from math import pow, pi
+from math import pi, pow
+
 from lsystem import LSystem
 from py5 import Sketch
 

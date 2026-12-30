@@ -1,10 +1,11 @@
 from pathlib import Path
-from py5 import Sketch
+
 from firework import Firework
+from py5 import Sketch
 
 
 class C027_Fireworks(Sketch):
-    fireworks: list[Firework] = []
+    fireworks: list[Firework]
 
     def settings(self):
         self.size(600, 400)

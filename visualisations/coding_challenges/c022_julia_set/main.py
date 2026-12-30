@@ -1,7 +1,7 @@
-from pathlib import Path
 from math import floor, sqrt
-from py5 import Sketch
+from pathlib import Path
 
+from py5 import Sketch
 
 ITER = 100
 
@@ -9,8 +9,8 @@ ITER = 100
 class C022_JuliaSet(Sketch):
     cre: float = 0.0
     cim: float = 0.0
-    pts: list[list[int]] = []
-    gradient: list[int] = []
+    pts: list[list[int]]
+    gradient: list[int]
 
     def settings(self):
         self.size(600, 400)

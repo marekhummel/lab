@@ -1,8 +1,8 @@
 from pathlib import Path
+
+from crown_area import CrownArea
 from py5 import Sketch
 from tree import Tree
-from crown_area import CrownArea
-
 
 N = 2000  # Amount of APs
 D = 10  # Branch len

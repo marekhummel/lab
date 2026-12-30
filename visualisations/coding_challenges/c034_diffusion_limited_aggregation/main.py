@@ -1,7 +1,7 @@
 from pathlib import Path
+
 from py5 import Sketch
 from random_walker import RandomWalker
-
 
 MAX_WALKERS = 100
 ITER = 200
@@ -9,9 +9,9 @@ RAD = 4.0
 
 
 class C034_DiffusionLimitedAggregation(Sketch):
-    walkers: list[RandomWalker] = []
-    seeds: list[list[float]] = []
-    startingpoints: list[list[float]] = []
+    walkers: list[RandomWalker]
+    seeds: list[list[float]]
+    startingpoints: list[list[float]]
 
     def settings(self):
         self.size(400, 400)

@@ -1,7 +1,7 @@
-from pathlib import Path
 from math import cos, sin
-from py5 import Sketch
+from pathlib import Path
 
+from py5 import Sketch
 
 RES = 200
 WOBBLE = 1 / 5.0

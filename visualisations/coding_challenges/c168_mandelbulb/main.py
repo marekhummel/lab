@@ -1,8 +1,8 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from math import atan2, cos, pow, sin, sqrt
 from pathlib import Path
-from math import sqrt, atan2, sin, cos, pow
-from py5 import Sketch
 
+from py5 import Sketch
 
 try:
     from peasy import PeasyCam  # type: ignore
@@ -74,7 +74,7 @@ class Computation:
 
 
 class C168_MandelBulb(Sketch):
-    bulb: list[tuple[float, float, float]] = []
+    bulb: list[tuple[float, float, float]]
     cam = None
 
     def settings(self):

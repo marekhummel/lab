@@ -1,8 +1,8 @@
-from pathlib import Path
 from math import sqrt
+from pathlib import Path
 from random import random
-from py5 import Sketch
 
+from py5 import Sketch
 
 WINDOW_SIZE = 750
 MAX_N = 1000  # max 300000
@@ -17,7 +17,7 @@ class C167_UlamSpiral(Sketch):
     composite_color: int
     prime_color: int
     sz: int = 0
-    n_info: list[tuple[int, int, int, bool]] = []
+    n_info: list[tuple[int, int, int, bool]]
 
     def prime_sieve(self, n: int):
         """Sieve of Eratostenes up to n"""

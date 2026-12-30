@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+
 import numpy as np
-
-from py5 import Sketch
-
 from pieces import Piece
-from spiral import Spiral, Index
+from py5 import Sketch
+from spiral import Index, Spiral
 
 
 @dataclass(frozen=True)
@@ -25,7 +24,9 @@ class Knighting:
         self._pending_draw_placements: list[PiecePlacement] = []
         self._scan_numbers = [0] * len(self.pieces)
         self._occupied_indices: dict[tuple[int, int], Piece] = {}
-        self._occupied_indices_by_piece: dict[Piece, set[Index]] = {piece: set() for piece in pieces}
+        self._occupied_indices_by_piece: dict[Piece, set[Index]] = {
+            piece: set() for piece in pieces
+        }
         self._seed_origin()
 
     def step(self) -> bool:

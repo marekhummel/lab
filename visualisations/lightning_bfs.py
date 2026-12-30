@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from py5 import Sketch
 
 WINDOW = 800
@@ -9,10 +10,10 @@ class LightningBFS(Sketch):
     cell_size: int = WINDOW // CELL_COUNT
     grid_size: int = CELL_COUNT * cell_size
     border: int = cell_size
-    grid: list[list[int]] = [[0 for _ in range(CELL_COUNT)] for _ in range(CELL_COUNT)]
+    grid: list[list[int]]
     light_counter: int = 0
-    current_front: list = []
-    lightning: list[tuple[int, int]] = []
+    current_front: list
+    lightning: list[tuple[int, int]]
     maze: tuple[list[list[bool]], list[list[bool]]]
 
     def settings(self) -> None:
@@ -20,6 +21,9 @@ class LightningBFS(Sketch):
         self.size(self.grid_size + 2 * self.border, self.grid_size + int(1.5 * self.border))
 
     def setup(self) -> None:
+        self.grid = [[0 for _ in range(CELL_COUNT)] for _ in range(CELL_COUNT)]
+        self.current_front = []
+        self.lightning = []
         self.frame_rate(CELL_COUNT // 2)
         self.maze = self.compute_maze()
 
@@ -47,7 +51,7 @@ class LightningBFS(Sketch):
             self.save(Path(__file__).resolve().parent / "images" / "lightning_bfs.jpg")
 
     def compute_maze(self) -> tuple[list[list[bool]], list[list[bool]]]:
-        # ** Vertical walls between cells in each row / horizontal walls between rows (initially all walls are set)
+        # Start with all vertical and horizontal walls in place.
         verts = [[True for _ in range(CELL_COUNT - 1)] for _ in range(CELL_COUNT)]
         horis = [[True for _ in range(CELL_COUNT)] for _ in range(CELL_COUNT - 1)]
 

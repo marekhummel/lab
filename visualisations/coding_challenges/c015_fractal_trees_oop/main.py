@@ -1,8 +1,8 @@
-from pathlib import Path
 from math import pi
-from py5 import Sketch
-from branch import Branch
+from pathlib import Path
 
+from branch import Branch
+from py5 import Sketch
 
 C = 5
 A = pi / 6

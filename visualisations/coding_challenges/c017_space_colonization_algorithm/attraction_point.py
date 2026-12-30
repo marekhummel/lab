@@ -1,6 +1,7 @@
 from random import random, uniform
-from py5 import Sketch
+
 from crown_area import CrownArea
+from py5 import Sketch
 
 
 class AttractionPoint:

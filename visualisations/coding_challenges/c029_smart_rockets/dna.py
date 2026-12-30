@@ -18,7 +18,7 @@ class DNA:
             for i in range(ls):
                 self.genes.append(g[i][:])
 
-    def crossover(self, other: "DNA") -> "DNA":
+    def crossover(self, other: DNA) -> DNA:
         g = []
         for i in range(self.ols):
             if random() < 0.5:

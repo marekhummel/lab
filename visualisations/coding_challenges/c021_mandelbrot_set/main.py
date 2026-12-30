@@ -1,7 +1,7 @@
-from pathlib import Path
 from math import floor, sqrt
-from py5 import Sketch
+from pathlib import Path
 
+from py5 import Sketch
 
 ITER = 256
 OXMIN = -2.5
@@ -15,10 +15,10 @@ class C021_MandelbrotSet(Sketch):
     xmax: float = 0.0
     ymin: float = 0.0
     ymax: float = 0.0
-    zoompt: list[float] = [0.0, 0.0]
+    zoompt: list[float]
     zoom: float = 1.0
-    pts: list[list[int]] = []
-    gradient: list[int] = []
+    pts: list[list[int]]
+    gradient: list[int]
 
     def settings(self):
         self.size(700, 400)

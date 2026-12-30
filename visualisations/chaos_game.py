@@ -1,6 +1,7 @@
 # https://www.youtube.com/watch?v=kbKtFN71Lfs
 
 from pathlib import Path
+
 from py5 import Sketch
 
 WINDOW = 800

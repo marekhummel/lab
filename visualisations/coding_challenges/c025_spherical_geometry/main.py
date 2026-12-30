@@ -1,5 +1,6 @@
+from math import cos, pi, sin
 from pathlib import Path
-from math import sin, cos, pi
+
 from py5 import Sketch
 
 try:

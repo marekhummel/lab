@@ -1,3 +1,4 @@
+# ruff: noqa
 # pyright: reportPossiblyUnboundVariable=false
 while (
     ("o_" in dir())
@@ -49,10 +50,10 @@ while (
                 ]
                 if z[o] < D
                 for func in [
-                    lambda: (z.pop(o)),
+                    lambda: z.pop(o),
                     lambda: z.insert((o), (D)),
-                    (lambda: (b.pop(o))),
-                    lambda: b.insert((o), ".,-~:;=!*#$@"[N if N > 0 else 0]),
+                    (lambda: b.pop(o)),
+                    lambda: b.insert((o), ".,-~:;=!*#$@"[max(0, N)]),
                 ]
             ][0][1]
         ]

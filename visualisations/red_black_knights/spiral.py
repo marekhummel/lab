@@ -4,7 +4,6 @@ import math
 
 from py5 import Sketch
 
-
 type Index = tuple[int, int]
 
 

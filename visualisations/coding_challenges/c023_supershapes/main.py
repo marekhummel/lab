@@ -1,7 +1,7 @@
+from math import cos, fabs, pi, pow, sin
 from pathlib import Path
-from math import pow, cos, sin, pi, fabs
-from py5 import Sketch
 
+from py5 import Sketch
 
 # http://paulbourke.net/geometry/supershape/
 

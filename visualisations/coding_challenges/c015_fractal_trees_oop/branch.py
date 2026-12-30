@@ -1,12 +1,13 @@
-from math import floor, atan2, cos, sin, sqrt
-from py5 import Sketch
+from math import atan2, cos, floor, sin, sqrt
+
 from leaf import Leaf
+from py5 import Sketch
 
 
 class Branch:
     start: list[float]
     end: list[float]
-    children: list["Branch"] | None = None
+    children: list[Branch] | None = None
     leaf: Leaf | None = None
 
     def __init__(self, s: list[float], e: list[float]):

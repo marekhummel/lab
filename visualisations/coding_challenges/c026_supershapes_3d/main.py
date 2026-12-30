@@ -1,5 +1,6 @@
+from math import cos, fabs, pi, pow, sin
 from pathlib import Path
-from math import cos, sin, pi, pow, fabs
+
 from py5 import Sketch
 
 try:
@@ -17,7 +18,7 @@ STEPS = 72
 
 class C026_Supershapes3D(Sketch):
     cam: PeasyCam
-    _shape: list[list[list[float]]] = []
+    _shape: list[list[list[float]]]
     hoff: int = 0
 
     def settings(self):

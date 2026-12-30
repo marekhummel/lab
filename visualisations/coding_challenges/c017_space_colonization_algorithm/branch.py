@@ -1,16 +1,17 @@
 from math import pow
+
 from py5 import Sketch
 
 
 class Branch:
     pos: list[float]
     dir: list[float]
-    parent: "Branch | None"
+    parent: Branch | None
     attrac_dir: list[float]
-    children: list["Branch"]
+    children: list[Branch]
 
     def __init__(
-        self, p: list[float], d: list[float], par: "Branch | None" = None, m: float = 1.0
+        self, p: list[float], d: list[float], par: Branch | None = None, m: float = 1.0
     ):
         if par is None:
             self.pos = p[:]

@@ -1,19 +1,19 @@
 from pathlib import Path
 from random import randint
-from py5 import Sketch
 
+from py5 import Sketch
 
 SQUARE_SIZE = 10
 
 
 class C003_SnakeGame(Sketch):
-    _snake: list[list[int]] = []
+    _snake: list[list[int]]
     _snakelength: int = 0
-    _fruit: list[int] = [0, 0]
+    _fruit: list[int]
     _dir: int = 0  # UP RIGHT DOWN LEFT
     _dirchanged: bool = False
     _gamerunning: bool = True
-    _maxindex: list[int] = [0, 0]
+    _maxindex: list[int]
 
     def settings(self):
         self.size(600, 400)

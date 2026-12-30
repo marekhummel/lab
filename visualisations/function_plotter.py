@@ -1,7 +1,7 @@
+from math import floor, log, pow
 from pathlib import Path
-from math import pow, floor, log
-from py5 import Sketch
 
+from py5 import Sketch
 
 XMIN = -40
 XMAX = 60

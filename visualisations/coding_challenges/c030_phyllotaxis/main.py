@@ -1,5 +1,6 @@
+from math import cos, radians, sin, sqrt
 from pathlib import Path
-from math import sqrt, cos, sin, radians
+
 from py5 import Sketch
 
 

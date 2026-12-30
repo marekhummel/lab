@@ -1,7 +1,7 @@
 from pathlib import Path
-from py5 import Sketch
-from column import Column
 
+from column import Column
+from py5 import Sketch
 
 SYMBOL_SIZE = 15
 
@@ -9,7 +9,7 @@ SYMBOL_SIZE = 15
 class MatrixRain(Sketch):
     cols: int = 0
     rows: int = 0
-    columns: list[Column] = []
+    columns: list[Column]
 
     def settings(self):
         self.size(600, 450)

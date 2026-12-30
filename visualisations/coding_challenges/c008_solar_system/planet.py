@@ -1,5 +1,5 @@
-import random
 import math
+import random
 
 
 class Planet:
@@ -7,7 +7,7 @@ class Planet:
     r: float
     angle: float
     orbitspeed: float
-    children: list["Planet"] | None
+    children: list[Planet] | None
 
     def __init__(self, d: float, r_: float, os: float):
         # Random 3D vector

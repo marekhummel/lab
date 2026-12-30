@@ -4,7 +4,7 @@ class AESNum:  # not aes math, just placeholder for that
     def __init__(self, val) -> None:
         self._val = val
 
-    def __add__(self, other: "AESNum"):
+    def __add__(self, other: AESNum):
         return AESNum((self._val + other._val) % 256)
 
     def __radd__(self, other):
@@ -13,13 +13,13 @@ class AESNum:  # not aes math, just placeholder for that
         else:
             return self.__add__(AESNum(other))
 
-    def __sub__(self, other: "AESNum"):
+    def __sub__(self, other: AESNum):
         return AESNum((self._val - other._val) % 256)
 
-    def __mul__(self, other: "AESNum"):
+    def __mul__(self, other: AESNum):
         return AESNum((self._val * other._val) % 256)
 
-    def __truediv__(self, other: "AESNum"):
+    def __truediv__(self, other: AESNum):
         return AESNum((self._val * other.inverse()) % 256)
 
     def inverse(self):

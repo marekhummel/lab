@@ -1,8 +1,8 @@
 from pathlib import Path
 from random import random
-from py5 import Sketch
-from cell import Cell
 
+from cell import Cell
+from py5 import Sketch
 
 WIDTH = 20
 HEIGHT = 10
@@ -22,7 +22,7 @@ TEXT_COLS = [
 
 
 class C071_Minesweeper(Sketch):
-    cells: list[list[Cell]] = []
+    cells: list[list[Cell]]
     bombcount: int = 0
     gamestate: int = 0  # 0 = running, -1 = lost; 1 = won
 

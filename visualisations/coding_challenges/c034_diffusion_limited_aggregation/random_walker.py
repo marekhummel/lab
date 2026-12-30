@@ -1,5 +1,5 @@
+from math import cos, pi, sin
 from random import randint, uniform
-from math import pi, cos, sin
 
 
 class RandomWalker:

@@ -1,10 +1,11 @@
 from pathlib import Path
+
 from py5 import Sketch
 from rain_drop import RainDrop
 
 
 class C004_PurpleRain(Sketch):
-    _drops: list[RainDrop] = []
+    _drops: list[RainDrop]
 
     def settings(self):
         self.size(600, 400)

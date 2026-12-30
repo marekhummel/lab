@@ -1,8 +1,9 @@
 from math import sqrt
-from py5 import Sketch
+
 from attraction_point import AttractionPoint
 from branch import Branch
 from crown_area import CrownArea
+from py5 import Sketch
 
 
 class Tree:

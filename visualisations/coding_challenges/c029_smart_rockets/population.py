@@ -1,10 +1,10 @@
 from math import floor
 from random import random
-from py5 import Sketch
-from individual import Individual
-from dna import DNA
-from obstacle import Obstacle
 
+from dna import DNA
+from individual import Individual
+from obstacle import Obstacle
+from py5 import Sketch
 
 LIFESPAN = 200
 

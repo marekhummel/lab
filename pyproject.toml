@@ -39,6 +39,9 @@ extend-ignore = [
     "UP014", # Format NamedTuples as classes
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"visualisations/coding_challenges/*/main.py" = ["N801"] # Separate challenge numbers from names
+
 [tool.mypy]
 exclude = ["_creds/", "_out/"]
 

@@ -1,8 +1,8 @@
 from pathlib import Path
-import numpy as np
-from scipy.signal import convolve2d
-from py5 import Sketch
 
+import numpy as np
+from py5 import Sketch
+from scipy.signal import convolve2d
 
 DA = 1.0
 DB = 0.5

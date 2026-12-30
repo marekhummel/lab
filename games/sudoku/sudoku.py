@@ -1,3 +1,4 @@
+from itertools import chain
 from itertools import combinations as comb
 
 from cell import Cell
@@ -36,7 +37,7 @@ class Sudoku:
 
     # Returns number of missing cells
     def missing_cells(self):
-        return len([c for c in sum(self.cells, []) if c.value == 0])
+        return sum(c.value == 0 for c in chain.from_iterable(self.cells))
 
     # -- Returns generator of cells of a certain line / box --
 
@@ -50,9 +51,9 @@ class Sudoku:
 
     def get_cells_in_box(self, r, c):
         top, left = r // 3 * 3, c // 3 * 3
-        for r in range(top, top + 3):
-            for c in range(left, left + 3):
-                yield self.cells[r][c]
+        for row in range(top, top + 3):
+            for col in range(left, left + 3):
+                yield self.cells[row][col]
 
     # -- Returns generator of all rows / columns / boxes --
 
@@ -88,13 +89,13 @@ class Sudoku:
     # Checks if the sudoku is solvable
     def is_valid(self):
         return all(
-            not (cell.value == 0 and len(cell.candidates) == 0) for cell in sum(self.cells, [])
+            cell.value != 0 or cell.candidates for cell in chain.from_iterable(self.cells)
         )
 
     # Clone
     def clone(self):
         clone = Sudoku()
-        for c in sum(self.cells, []):
+        for c in chain.from_iterable(self.cells):
             nc = Cell(c.row, c.column)
             if c.value != 0:
                 nc.set_value(c.value)
@@ -106,7 +107,7 @@ class Sudoku:
 
     # Overrides self with a different sudoku
     def override(self, other):
-        for c in sum(other.cells, []):
+        for c in chain.from_iterable(other.cells):
             nc = Cell(c.row, c.column)
             if c.value != 0:
                 nc.set_value(c.value)
@@ -118,11 +119,11 @@ class Sudoku:
 
     # Only one possible candidate left in any cell
     def naked_single(self):
-        for cell in sum(self.cells, []):
+        for cell in chain.from_iterable(self.cells):
             if cell.value != 0:
                 continue
             if len(cell.candidates) == 1:
-                self.update_cell(cell.row, cell.column, list(cell.candidates)[0])
+                self.update_cell(cell.row, cell.column, next(iter(cell.candidates)))
 
     # One number only possible in one cell of any row/column/box
     def hidden_single(self):
@@ -217,7 +218,7 @@ class Sudoku:
             return False
 
         # - Brute force now -
-        firstmissing = next(c for c in sum(self.cells, []) if c.value == 0)
+        firstmissing = next(c for c in chain.from_iterable(self.cells) if c.value == 0)
 
         # Try each candidate
         for can in firstmissing.candidates:

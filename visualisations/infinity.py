@@ -1,19 +1,21 @@
-from pathlib import Path
 import math
-from py5 import Sketch, Py5Vector
+from pathlib import Path
+
+from py5 import Py5Vector, Sketch
 
 N = 120
 C = 90  # 82
 
 
 class Infinity(Sketch):
-    pos: list[Py5Vector] = []
+    pos: list[Py5Vector]
     angle: float = 0.0
 
     def settings(self):
         self.size(500, 500)
 
     def setup(self):
+        self.pos = []
         self.color_mode(self.HSB, 180, 100, 100)
         for _ in range(N):
             self.pos.append(Py5Vector(self.width / 2, self.height / 2))

@@ -1,8 +1,8 @@
+from math import pow, radians
 from pathlib import Path
-from math import radians, pow
-from py5 import Sketch
-from lsystem import LSystem
 
+from lsystem import LSystem
+from py5 import Sketch
 
 ANGLE = radians(25)
 

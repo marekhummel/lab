@@ -1,5 +1,6 @@
-from random import uniform, randint
-from math import pi, cos, sin
+from math import cos, pi, sin
+from random import randint, uniform
+
 from glower import Glower
 
 
@@ -9,7 +10,7 @@ class Firework:
     hue: int
     exploded: bool = False
     gone: bool = False
-    dust: list[Glower] = []
+    dust: list[Glower]
 
     def __init__(self, width: int, height: int):
         self.pos = [uniform(0, width), float(height)]

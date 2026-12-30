@@ -54,6 +54,6 @@ for rotation2 in range(columns):
                 print(ring2_high)
                 print(ring3_high)
                 print(ring4_high)
-                exit(0)
+                raise SystemExit(0)
 
 print("Found nothing")

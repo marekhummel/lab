@@ -1,5 +1,5 @@
-from random import uniform
 from math import sqrt
+from random import uniform
 
 
 class RainDrop:

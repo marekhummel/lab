@@ -1,5 +1,6 @@
+from math import cos, pi, sin, sqrt
 from random import random, uniform
-from math import sqrt, cos, sin, pi
+
 from py5 import Sketch
 
 
@@ -15,7 +16,7 @@ class Cell:
         self.wobble = w
         self.hue = random() * 255
 
-    def eat(self, other: "Cell") -> bool:
+    def eat(self, other: Cell) -> bool:
         if other.r >= self.r:
             return False
         dx = other.pos[0] - self.pos[0]

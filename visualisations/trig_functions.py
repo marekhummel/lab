@@ -1,6 +1,7 @@
-from pathlib import Path
 import math
-from py5 import Sketch, radians, color
+from pathlib import Path
+
+from py5 import Sketch, color, radians
 
 WINDOW = 800
 RANGE = 3

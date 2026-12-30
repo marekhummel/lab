@@ -12,7 +12,7 @@ class Box:
         sketch.rect(0, 0, self.size, self.size)
         sketch.pop_matrix()
 
-    def split(self) -> list["Box"]:
+    def split(self) -> list[Box]:
         boxes = []
 
         ns = self.size / 3

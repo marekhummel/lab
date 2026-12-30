@@ -1,18 +1,21 @@
 import os
-from pathlib import Path
-from math import log
-from py5 import Sketch
 import re
+from math import log10
+from pathlib import Path
+
+from py5 import Sketch
 
 
 class C040_3_TF_IDF(Sketch):
-    filenames: list[str] = []
-    docs: list[list[str]] = []
+    filenames: list[str]
+    docs: list[list[str]]
 
     def settings(self):
         self.size(600, 600)
 
     def setup(self):
+        self.filenames = []
+        self.docs = []
         data_path = os.path.join(os.path.dirname(__file__), "data")
         if os.path.exists(data_path):
             self.filenames = [f for f in os.listdir(data_path) if f.endswith(".txt")]
@@ -40,7 +43,7 @@ class C040_3_TF_IDF(Sketch):
         self.docs = []
         for filename in self.filenames:
             file_path = os.path.join(data_path, filename)
-            with open(file_path, "r") as f:
+            with open(file_path) as f:
                 file_content = f.read()
 
             words = re.findall(r"\b\w+\b", file_content.lower())
@@ -61,7 +64,7 @@ class C040_3_TF_IDF(Sketch):
             if contains:
                 count += 1
 
-        return log(len(self.docs) / float(1 + count), 10)
+        return log10(len(self.docs) / float(1 + count))
 
     def draw(self):
         self.background(51)

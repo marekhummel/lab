@@ -1,8 +1,8 @@
+from math import pi, pow
 from pathlib import Path
-from math import pow, pi
-from py5 import Sketch
-from circle import Circle
 
+from circle import Circle
+from py5 import Sketch
 
 BACKGROUND = (54, 54, 54)
 K = -4
@@ -11,8 +11,8 @@ FREQ = 50
 
 
 class C061_FractalSpirograph(Sketch):
-    circles: list[Circle] = []
-    tracepts: list[list[float]] = []
+    circles: list[Circle]
+    tracepts: list[list[float]]
     circle_color: int = 0
     trace_color: int = 0
 

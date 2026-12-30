@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from py5 import Sketch
 
 try:
@@ -11,7 +12,7 @@ except ImportError:
 
 
 class C012_LorenzAttractor(Sketch):
-    _pts: list[list[float]] = []
+    _pts: list[list[float]]
     a: float = 10.0  # sigma
     b: float = 28.0  # rho
     c: float = 8.0 / 3.0  # beta

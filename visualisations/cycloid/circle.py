@@ -1,6 +1,5 @@
 from math import cos, sin
 
-
 CIRCLE = (255, 127)
 TRACE = (255, 100, 100)
 
@@ -8,14 +7,14 @@ TRACE = (255, 100, 100)
 class Circle:
     r: float
     theta: float = 0.0
-    parent: "Circle | None"
+    parent: Circle | None
     epi: bool
     d: float
     x: float = 0.0
     y: float = 0.0
     speed: float
 
-    def __init__(self, r_: float, p: "Circle | None", e: bool, s: float, d_: float | None = None):
+    def __init__(self, r_: float, p: Circle | None, e: bool, s: float, d_: float | None = None):
         self.r = r_
         self.parent = p
         self.epi = e

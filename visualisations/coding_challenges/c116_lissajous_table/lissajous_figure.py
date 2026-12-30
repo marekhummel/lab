@@ -24,7 +24,7 @@ class LissajousCurve:
             self.points.append(new)
 
     def draw(self, sketch):
-        # Transformation, so that the curves center (center of mass if u wish) is the origin and the size of the surrounding box is 2
+        # Centre the curve at the origin and scale its bounding box to size 2.
         sketch.push_matrix()
         sketch.translate(self.x, self.y)
         sketch.scale(self.size / 2)

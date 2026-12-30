@@ -1,18 +1,18 @@
-from pathlib import Path
 import re
-from py5 import Sketch
+from pathlib import Path
 
-from lsystem import LSystem
+from dragon_curve import DragonCurve
+from fractal_plant import FractalPlant
 
 # ruff: noqa: F401
 from fractal_tree import FractalTree
-from koch_curve import KochCurve
-from sierpinski_triangle import SierpinskiTriangle
-from sierpinski_curve import SierpinskiCurve
-from dragon_curve import DragonCurve
-from fractal_plant import FractalPlant
 from hexagonal_gosper import HexagonalGosper
+from koch_curve import KochCurve
+from lsystem import LSystem
 from penrose_tiling import PenroseTiling
+from py5 import Sketch
+from sierpinski_curve import SierpinskiCurve
+from sierpinski_triangle import SierpinskiTriangle
 
 
 class LSystems(Sketch):

@@ -1,6 +1,7 @@
 from pathlib import Path
-from py5 import Sketch
+
 from firework import Firework
+from py5 import Sketch
 
 try:
     from peasy import PeasyCam  # type: ignore
@@ -13,7 +14,7 @@ except ImportError:
 
 class C027_Fireworks3D(Sketch):
     cam: PeasyCam
-    fireworks: list[Firework] = []
+    fireworks: list[Firework]
 
     def settings(self):
         self.size(600, 400, self.P3D)

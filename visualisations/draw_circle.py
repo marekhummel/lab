@@ -1,5 +1,6 @@
 import math
 from pathlib import Path
+
 import py5
 
 CRADIUS = 15
@@ -21,8 +22,8 @@ class DrawCircle(py5.Sketch):
     def setup(self):
         self.draw_grid()
         self.draw_circle()
-        myFont = self.create_font("Ubuntu Mono Regular", self.cellsize)
-        self.text_font(myFont)
+        font = self.create_font("Ubuntu Mono Regular", self.cellsize)
+        self.text_font(font)
         self.text(str(CRADIUS), 0, self.cellsize - 1)
         self.no_loop()
         self.save(Path(__file__).resolve().parent / "images" / "draw_circle.jpg")
@@ -61,7 +62,7 @@ class DrawCircle(py5.Sketch):
                 break
 
             distances = [(n, distance(center, n)) for n in poss_neighbors]
-            best = sorted(distances, key=lambda d: abs(CRADIUS - d[1]))[0][0]
+            best = min(distances, key=lambda d: abs(CRADIUS - d[1]))[0]
             self.fill_rect(*best)
 
             last_cell = best

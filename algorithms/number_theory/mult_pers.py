@@ -31,15 +31,17 @@ def low(length):
 
 # Generates a list of ascending numbers, which are worth testing
 # (i.e skip 25 because it'll lead to 0 in 2 steps)
-def gen_num(len, curr=[]):
-    if len == 0:
+def gen_num(length, curr=None):
+    if curr is None:
+        curr = []
+    if length == 0:
         yield curr
         return
 
     def next(n):
         # Only return numbers where the digits are sorted
         if curr == [] or curr[-1] <= n:
-            return list(gen_num(len - 1, curr + [n]))
+            return list(gen_num(length - 1, curr + [n]))
         else:
             return []
 

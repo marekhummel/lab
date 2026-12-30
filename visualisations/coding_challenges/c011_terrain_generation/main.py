@@ -1,7 +1,7 @@
-from pathlib import Path
 from math import pi
-from py5 import Sketch
+from pathlib import Path
 
+from py5 import Sketch
 
 W = 1600
 H = 1200
@@ -11,7 +11,7 @@ SCL = 20.0
 class C011_TerrainGeneration(Sketch):
     _rows: int = 0
     _cols: int = 0
-    z: list[list[float]] = []
+    z: list[list[float]]
     _off: float = 0.0
 
     def settings(self):

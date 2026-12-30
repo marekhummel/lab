@@ -1,4 +1,4 @@
-from math import pi, atan2
+from math import atan2, pi
 
 
 class Glower:

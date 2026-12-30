@@ -1,12 +1,13 @@
 from pathlib import Path
-from py5 import Sketch
-from population import Population
+
 from obstacle import Obstacle
+from population import Population
+from py5 import Sketch
 
 
 class C029_SmartRockets(Sketch):
     p: Population
-    target: list[float] = [0.0, 20.0]
+    target: list[float]
     lifetime: int = 0
 
     def settings(self):

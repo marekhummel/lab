@@ -1,10 +1,11 @@
 from pathlib import Path
-from py5 import Sketch
+
 from box_class import Box
+from py5 import Sketch
 
 
 class C002_MengerSponge2D(Sketch):
-    boxes: list[Box] = []
+    boxes: list[Box]
 
     def settings(self):
         self.size(400, 400)

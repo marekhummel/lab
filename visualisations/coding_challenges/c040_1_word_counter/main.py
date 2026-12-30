@@ -1,15 +1,15 @@
 import os
+from math import cos, pi, sin
 from pathlib import Path
-from math import pi, cos, sin
-from py5 import Sketch
 
+from py5 import Sketch
 
 FILENAME = "data/eclipse.txt"
 
 
 class C040_1_WordCounter(Sketch):
-    counter: dict[str, int] = {}
-    keys_sorted: list[str] = []
+    counter: dict[str, int]
+    keys_sorted: list[str]
 
     def settings(self):
         self.size(700, 600)
@@ -17,7 +17,7 @@ class C040_1_WordCounter(Sketch):
     def setup(self):
         file_path = os.path.join(os.path.dirname(__file__), FILENAME)
         if os.path.exists(file_path):
-            with open(file_path, "r") as f:
+            with open(file_path) as f:
                 file_content = f.read()
 
             # Split into words
@@ -83,8 +83,7 @@ class C040_1_WordCounter(Sketch):
         max_w = 0
         for t in texts:
             tw = self.text_width(t)
-            if tw > max_w:
-                max_w = tw
+            max_w = max(max_w, tw)
         return max_w
 
     def key_pressed(self, e):

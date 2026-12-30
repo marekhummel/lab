@@ -1,8 +1,8 @@
 from pathlib import Path
 from random import randint
-from py5 import Sketch
-from cell import Cell
 
+from cell import Cell
+from py5 import Sketch
 
 ROWS = 20
 COLS = 20

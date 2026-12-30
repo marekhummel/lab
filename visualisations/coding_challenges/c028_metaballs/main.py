@@ -1,13 +1,13 @@
 from pathlib import Path
-from py5 import Sketch
-from metaball import Metaball
 
+from metaball import Metaball
+from py5 import Sketch
 
 SCL = 5
 
 
 class C028_Metaballs(Sketch):
-    blobs: list[Metaball] = []
+    blobs: list[Metaball]
 
     def settings(self):
         self.size(640, 480)

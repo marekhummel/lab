@@ -1,9 +1,10 @@
-# Khinchins constant is (limit of ) geometric mean of continued fraction of almost any irrational number
+# Khinchin's constant is the limiting geometric mean of the continued fraction coefficients
+# of almost every irrational number.
 # https://www.youtube.com/watch?v=-mXaU3N9e8Y
 
 from collections.abc import Iterator
-from math import exp, modf, pi, sqrt, e, log, trunc
 from itertools import islice
+from math import exp, log, modf, pi
 
 # x = 2 ** (1 / 3)
 x = exp(2 * pi)

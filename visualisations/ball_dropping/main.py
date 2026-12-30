@@ -1,14 +1,15 @@
 from pathlib import Path
-from py5 import Sketch
+
 from ball import Ball
 from line import Line
+from py5 import Sketch
 
 
 class BallDropping(Sketch):
-    _balls: list[Ball] = []
-    _lines: list[Line] = []
-    _gravity: list[float] = [0.0, 0.03]
-    _spawn: list[float] = [10.0, 200.0]
+    _balls: list[Ball]
+    _lines: list[Line]
+    _gravity: list[float]
+    _spawn: list[float]
     _tickcount: int = 0
     _start: list[float] | None = None
 
@@ -16,6 +17,10 @@ class BallDropping(Sketch):
         self.size(600, 400)
 
     def setup(self):
+        self._balls = []
+        self._lines = []
+        self._spawn = [10.0, 200.0]
+        self._gravity = [0.0, 0.03]
         self.frame_rate(180)
 
     def draw(self):

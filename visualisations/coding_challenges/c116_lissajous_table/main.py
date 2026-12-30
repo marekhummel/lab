@@ -1,8 +1,8 @@
 from pathlib import Path
-from py5 import Sketch
+
 from base_circle import BaseCircle
 from lissajous_figure import LissajousCurve
-
+from py5 import Sketch
 
 SQSIZE = 100
 SIZE_SCALAR = 0.85
@@ -11,9 +11,9 @@ COLORS = [0xFFFF00, 0x00FF00, 0x3124FF, 0xFF69B4, 0xFF0000]
 
 
 class C116_LissajousTable(Sketch):
-    base_circles_x: list[BaseCircle] = []
-    base_circles_y: list[BaseCircle] = []
-    lissajous: list[LissajousCurve] = []
+    base_circles_x: list[BaseCircle]
+    base_circles_y: list[BaseCircle]
+    lissajous: list[LissajousCurve]
 
     def settings(self):
         self.size(600, 400)
@@ -60,7 +60,7 @@ class C116_LissajousTable(Sketch):
             circle.update(self)
             circle.draw(self)
 
-        # Draw figures - calc_done describes whether new coordinates need to be calculated, or if the curve is now repeating itself
+        # Stop calculating coordinates when the curve starts repeating.
         calc_done = (
             self.base_circles_x[0].speed * self.frame_count > self.TWO_PI
             and self.base_circles_x[1].speed * self.frame_count > self.TWO_PI

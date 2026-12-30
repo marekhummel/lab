@@ -16,7 +16,8 @@ def lis(a):
                         maxpath[i]["path"] = maxpath[j]["path"] + [i]
                         changed = True
 
-    best = sorted(maxpath, key=lambda x: x["length"])[-1]
+    # Prefer the last path when several subsequences have the same length.
+    best = max(reversed(maxpath), key=lambda x: x["length"])
 
     return ([a[i] for i in best["path"]], best["length"] + 1)
     # return (best['path'], best['length']+1)
@@ -33,8 +34,7 @@ def lis2(a):
         if x < a[-1]:
             lis_i += 1
 
-        if maxlis < lis_i:
-            maxlis = lis_i
+        maxlis = max(maxlis, lis_i)
 
     return maxlis
 
