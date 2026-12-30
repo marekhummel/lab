@@ -103,7 +103,7 @@ class C005_SpaceInvaders(Sketch):
 
     def key_pressed(self, e):
         if e.get_key() == "s":
-            image_dir = Path(__file__).resolve().parents[2] / "images" / "coding_challenges"
+            image_dir = Path(__file__).resolve().parents[2] / "_images" / "coding_challenges"
             self.save(image_dir / "c005_space_invaders.jpg")
         if e.get_key_code() == self.LEFT:
             self._keys[0] = True

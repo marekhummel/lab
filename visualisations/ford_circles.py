@@ -110,7 +110,7 @@ def setup_navigation(ax: Axes, entry: TextBox, reset: Button):
 
     def export(event: KeyEvent):
         if event.key == "e" and not entry.capturekeystrokes:
-            image_dir = Path(__file__).resolve().parent / "images"
+            image_dir = Path(__file__).resolve().parent / "_images"
             image_dir.mkdir(exist_ok=True)
             canvas.figure.savefig(image_dir / "ford_circles.png", dpi=180)
 

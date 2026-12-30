@@ -42,7 +42,7 @@ class C018_SpaceColonizationAlgorithm3D(Sketch):
 
     def key_pressed(self, e):
         if e.get_key() == "s":
-            image_dir = Path(__file__).resolve().parents[2] / "images" / "coding_challenges"
+            image_dir = Path(__file__).resolve().parents[2] / "_images" / "coding_challenges"
             self.save(image_dir / "c018_space_colonization_algorithm_3d.jpg")
         else:
             self.growing = not self.growing

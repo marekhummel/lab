@@ -38,7 +38,7 @@ class C024_PerlinNoiseFlowField(Sketch):
 
     def key_pressed(self, e):
         if e.get_key() == "s":
-            image_dir = Path(__file__).resolve().parents[2] / "images" / "coding_challenges"
+            image_dir = Path(__file__).resolve().parents[2] / "_images" / "coding_challenges"
             self.save(image_dir / "c024_perlin_noise_flow_field.jpg")
 
 

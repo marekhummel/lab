@@ -59,7 +59,7 @@ class BarnsleyFern(Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "s":
-            self.save(Path(__file__).resolve().parent / "images" / "barnsley_fern.jpg")
+            self.save(Path(__file__).resolve().parent / "_images" / "barnsley_fern.jpg")
 
 
 if __name__ == "__main__":

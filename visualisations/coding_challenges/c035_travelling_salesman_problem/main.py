@@ -115,7 +115,7 @@ class C035_TravellingSalesmanProblem(Sketch):
 
     def key_pressed(self, e):
         if e.get_key() == "s":
-            image_dir = Path(__file__).resolve().parents[2] / "images" / "coding_challenges"
+            image_dir = Path(__file__).resolve().parents[2] / "_images" / "coding_challenges"
             self.save(image_dir / "c035_travelling_salesman_problem.jpg")
 
 

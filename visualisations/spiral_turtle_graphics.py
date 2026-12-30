@@ -30,7 +30,7 @@ class SpiralTurtleGraphics(Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "s":
-            self.save(Path(__file__).resolve().parent / "images" / "spiral_turtle_graphics.jpg")
+            self.save(Path(__file__).resolve().parent / "_images" / "spiral_turtle_graphics.jpg")
 
 
 if __name__ == "__main__":

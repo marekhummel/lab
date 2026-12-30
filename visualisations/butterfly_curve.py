@@ -54,7 +54,7 @@ class ButterflyCurve(Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "s":
-            self.save(Path(__file__).resolve().parent / "images" / "butterfly_curve.jpg")
+            self.save(Path(__file__).resolve().parent / "_images" / "butterfly_curve.jpg")
 
 
 if __name__ == "__main__":

@@ -76,7 +76,7 @@ class BallDropping(Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "s":
-            self.save(Path(__file__).resolve().parents[1] / "images" / "ball_dropping.jpg")
+            self.save(Path(__file__).resolve().parents[1] / "_images" / "ball_dropping.jpg")
 
 
 if __name__ == "__main__":

@@ -54,7 +54,7 @@ class Cycloid(Sketch):
 
     def key_pressed(self, e):
         if e.get_key() == "s":
-            self.save(Path(__file__).resolve().parents[1] / "images" / "cycloid.jpg")
+            self.save(Path(__file__).resolve().parents[1] / "_images" / "cycloid.jpg")
 
 
 if __name__ == "__main__":

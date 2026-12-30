@@ -49,7 +49,7 @@ class LSystems(Sketch):
     def key_typed(self, e):
         if e.get_key() == "s":
             name = re.sub(r"(?<!^)(?=[A-Z])", "_", type(self.ls).__name__).lower()
-            image_dir = Path(__file__).resolve().parents[1] / "images" / "l_systems"
+            image_dir = Path(__file__).resolve().parents[1] / "_images" / "l_systems"
             self.save(image_dir / f"{name}.jpg")
 
 

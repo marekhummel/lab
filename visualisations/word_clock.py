@@ -97,7 +97,7 @@ class WordClock(Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "e":
-            image_dir = Path(__file__).resolve().parent / "images"
+            image_dir = Path(__file__).resolve().parent / "_images"
             self.save(image_dir / "word_clock.jpg")
 
 

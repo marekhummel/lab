@@ -41,7 +41,7 @@ class ChaosGame(Sketch):
         if self.frame_count == 10:
             print("Stop")
             self.no_loop()
-            self.save(Path(__file__).resolve().parent / "images" / "chaos_game.jpg")
+            self.save(Path(__file__).resolve().parent / "_images" / "chaos_game.jpg")
 
     def gen_triangle(self):
         if not RANDOM_TRIG:

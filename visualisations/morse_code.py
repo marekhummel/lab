@@ -164,7 +164,7 @@ class MorseCode(Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "e":
-            image_dir = Path(__file__).resolve().parent / "images"
+            image_dir = Path(__file__).resolve().parent / "_images"
             image_dir.mkdir(exist_ok=True)
             self.save(image_dir / "morse_code.jpg")
 

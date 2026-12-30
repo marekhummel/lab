@@ -75,7 +75,7 @@ class C026_Supershapes3D(Sketch):
 
     def key_pressed(self, e):
         if e.get_key() == "s":
-            image_dir = Path(__file__).resolve().parents[2] / "images" / "coding_challenges"
+            image_dir = Path(__file__).resolve().parents[2] / "_images" / "coding_challenges"
             self.save(image_dir / "c026_supershapes_3d.jpg")
 
 

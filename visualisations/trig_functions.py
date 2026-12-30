@@ -51,7 +51,7 @@ class TrigFunctions(Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "s":
-            self.save(Path(__file__).resolve().parent / "images" / "trig_functions.jpg")
+            self.save(Path(__file__).resolve().parent / "_images" / "trig_functions.jpg")
 
     def grid(self):
         self.background(20)

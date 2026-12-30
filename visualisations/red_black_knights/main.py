@@ -56,7 +56,7 @@ class RedBlackKnights(Sketch):
     def key_typed(self, e):
         if e.get_key() == "s":
             pieces = [p.ptype.abbrev().lower() for p in PIECES]
-            image_dir = Path(__file__).resolve().parents[1] / "images" / "red_black_knights"
+            image_dir = Path(__file__).resolve().parents[1] / "_images" / "red_black_knights"
             self.save(image_dir / f"chess_{''.join(pieces)}_{N}.jpg")
 
 

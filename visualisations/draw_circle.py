@@ -26,7 +26,7 @@ class DrawCircle(py5.Sketch):
         self.text_font(font)
         self.text(str(CRADIUS), 0, self.cellsize - 1)
         self.no_loop()
-        self.save(Path(__file__).resolve().parent / "images" / "draw_circle.jpg")
+        self.save(Path(__file__).resolve().parent / "_images" / "draw_circle.jpg")
 
     def draw_grid(self):
         self.background(245)

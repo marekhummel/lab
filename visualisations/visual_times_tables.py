@@ -76,7 +76,7 @@ class VisualTimestables(Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "s":
-            self.save(Path(__file__).resolve().parent / "images" / "visual_times_tables.jpg")
+            self.save(Path(__file__).resolve().parent / "_images" / "visual_times_tables.jpg")
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ class FunctionPlotter(Sketch):
             x += 2 / self.xscl
         self.end_shape()
         self.no_loop()
-        self.save(Path(__file__).resolve().parent / "images" / "function_plotter.jpg")
+        self.save(Path(__file__).resolve().parent / "_images" / "function_plotter.jpg")
 
     def grid(self):
         xdist = pow(10, floor(log(XMAX - XMIN) / log(10)) - 1)

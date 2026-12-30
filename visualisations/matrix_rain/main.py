@@ -40,7 +40,7 @@ class MatrixRain(Sketch):
                 c.change()
 
     def mouse_pressed(self):
-        self.save(Path(__file__).resolve().parents[1] / "images" / "matrix_rain.jpg")
+        self.save(Path(__file__).resolve().parents[1] / "_images" / "matrix_rain.jpg")
 
 
 if __name__ == "__main__":

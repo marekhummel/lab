@@ -48,7 +48,7 @@ class LightningBFS(Sketch):
 
         if done:
             self.no_loop()
-            self.save(Path(__file__).resolve().parent / "images" / "lightning_bfs.jpg")
+            self.save(Path(__file__).resolve().parent / "_images" / "lightning_bfs.jpg")
 
     def compute_maze(self) -> tuple[list[list[bool]], list[list[bool]]]:
         # Start with all vertical and horizontal walls in place.

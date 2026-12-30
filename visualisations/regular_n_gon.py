@@ -64,7 +64,7 @@ class RegularNGon(py5.Sketch):
 
     def key_typed(self, e):
         if e.get_key() == "s":
-            self.save(Path(__file__).resolve().parent / "images" / "regular_n_gon.jpg")
+            self.save(Path(__file__).resolve().parent / "_images" / "regular_n_gon.jpg")
 
     def setup_circles(self) -> None:
         self.circles = []
